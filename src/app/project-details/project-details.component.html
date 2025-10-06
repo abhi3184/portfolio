@@ -1,0 +1,39 @@
+<section class="max-w-6xl mx-auto px-6 py-12 min-h-screen bg-white rounded-2xl shadow-2xl flex flex-col gap-8 animate-fadeIn">
+
+  <!-- Back Button -->
+  <button (click)="goBack()" class="self-start px-4 py-2 bg-purple-100 text-purple-700 rounded-full font-semibold hover:bg-purple-200 hover:scale-105 transition-transform duration-300">
+    ← Back to Projects
+  </button>
+
+  <!-- Title -->
+  <h1 class="text-3xl font-extrabold text-purple-800 mb-2">{{project.title}}</h1>
+
+
+
+
+  <div class="relative w-full overflow-x-auto rounded-2xl mb-3">
+    <div class="flex gap-4">
+      <img *ngFor="let screenshot of project.screenshots" [src]="screenshot" alt="Screenshot" class="w-64 h-36 object-cover rounded-2xl flex-shrink-0">
+    </div>
+  </div>
+    <!-- Technologies -->
+
+  <div class="flex flex-wrap gap-3 mb-3">
+    <span *ngFor="let tech of project.tech" class="bg-purple-200 text-purple-800 px-4 py-2 rounded-full font-semibold hover:scale-105 transition-transform duration-300">{{tech}}</span>
+  </div>
+
+
+    <!-- Role & Links -->
+  <div class="flex flex-wrap items-center gap-4 mb-3">
+    <span class="bg-purple-200 text-purple-800 px-4 py-2 rounded-full font-medium">{{project.role}}</span>
+    <a *ngIf="project.liveLink" [href]="project.liveLink" target="_blank" class="text-purple-700 font-semibold underline hover:text-purple-900">Live Project</a>
+    <a *ngIf="project.githubLink" [href]="project.githubLink" target="_blank" class="text-purple-700 font-semibold underline hover:text-purple-900">GitHub</a>
+  </div>
+  
+  <!-- Description -->
+  <h2 class="text-2xl font-semibold text-purple-700 mb-2">Project Description</h2>
+  <p class="text-gray-700 text-lg leading-relaxed">
+    {{project.description}}
+  </p>
+
+</section>

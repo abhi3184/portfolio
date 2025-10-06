@@ -1,0 +1,36 @@
+/* Navbar links */
+.nav-link {
+  position: relative;
+  color: #4c1d95; /* gray-700 fallback */
+  font-weight: 500;
+  padding: 0.5rem 0.5rem;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+/* Bottom border / underline */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background-color: #7e22ce; /* purple-700 */
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+/* Active tab */
+.active-link {
+  color: #7e22ce; /* purple-700 */
+}
+
+.active-link::after {
+  width: 100%;
+}
+
+/* Hover effect */
+.nav-link:hover {
+  color: #6b21a8; /* purple-600 */
+}
